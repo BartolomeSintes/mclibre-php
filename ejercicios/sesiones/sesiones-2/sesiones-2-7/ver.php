@@ -1,6 +1,6 @@
 <?php
 /**
- * Sesiones (2) 03 - ver.php
+ * Sesiones (2) 7 - ver.php
  *
  * @author    Bartolomé Sintes Marco <bartolome.sintes+mclibre@gmail.com>
  * @copyright 2026 Bartolomé Sintes Marco
@@ -23,7 +23,7 @@
  */
 
 // Accedemos a la sesión
-session_name("sesiones-2-03");
+session_name("sesiones-2-7");
 session_start();
 ?>
 <!DOCTYPE html>

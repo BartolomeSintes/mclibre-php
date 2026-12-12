@@ -3,9 +3,9 @@
  * Simon (4) - simon-4-3.php
  *
  * @author    Bartolomé Sintes Marco <bartolome.sintes+mclibre@gmail.com>
- * @copyright 2025 Bartolomé Sintes Marco
+ * @copyright 2026 Bartolomé Sintes Marco
  * @license   http://www.gnu.org/licenses/agpl.txt AGPL 3 or later
- * @version   2025-02-08
+ * @version   2026-12-09
  * @link      https://www.mclibre.org
  *
  *  This program is free software: you can redistribute it and/or modify
@@ -53,15 +53,26 @@ function recoge($key, $type = "")
     return $tmp;
 }
 
+$colores = ["red", "yellow", "green", "blue"];
+
 $eleccion = recoge("eleccion");
 
-if ($eleccion == "Reiniciar") {
+if ($eleccion == "Reiniciar" && $_SESSION["fallo"]) {
+    session_destroy();
     header("Location:simon-4-1.php");
     exit;
 }
 
-if ($_SESSION["completado"] || $_SESSION["fallo"]) {
-    header("Location:simon-4-2.php");
+if ($eleccion == "Reiniciar" && !$_SESSION["fallo"]) {
+    $_SESSION["longitud"] += 1;
+    unset($_SESSION["objetivo"]);
+    for ($i = 0; $i < $_SESSION["longitud"]; $i++) {
+        $_SESSION["objetivo"][] = $colores[array_rand($colores)];
+    }
+    $_SESSION["jugador"]    = [];
+    $_SESSION["fallo"]      = false;
+    $_SESSION["completado"] = false;
+    header("Location:simon-4-1.php");
     exit;
 }
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>
     Nombre y apellidos (Inicio).
-    Sesiones (2). Sesiones.
+    Sesiones (2) 7. Sesiones.
     Ejercicios. PHP. Bartolomé Sintes Marco. www.mclibre.org
   </title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">

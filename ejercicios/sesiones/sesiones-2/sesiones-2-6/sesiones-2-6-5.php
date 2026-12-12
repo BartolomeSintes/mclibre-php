@@ -1,6 +1,6 @@
 <?php
 /**
- * Sesiones (2) 01 - sesiones-2-6-3.php
+ * Sesiones (2) 6-5 - sesiones-2-6-3.php
  *
  * @author    Bartolomé Sintes Marco <bartolome.sintes+mclibre@gmail.com>
  * @copyright 2026 Bartolomé Sintes Marco

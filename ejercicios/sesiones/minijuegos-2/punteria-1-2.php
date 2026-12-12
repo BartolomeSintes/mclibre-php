@@ -3,9 +3,9 @@
  * Puntería 1-2 - punteria-1-2.php
  *
  * @author    Bartolomé Sintes Marco <bartolome.sintes+mclibre@gmail.com>
- * @copyright 2025 Bartolomé Sintes Marco
+ * @copyright 2026 Bartolomé Sintes Marco
  * @license   http://www.gnu.org/licenses/agpl.txt AGPL 3 or later
- * @version   2025-02-08
+ * @version   2026-12-12
  * @link      https://www.mclibre.org
  *
  *  This program is free software: you can redistribute it and/or modify
@@ -90,7 +90,7 @@ if ($yu == "" || !is_numeric($yu) || !ctype_digit($yu)) {
 }
 
 if ($xuOk && $yuOk) {
-    if (($xu - $_SESSION["x"]) ** 2 + ($yu - $_SESSION["y"]) ** 2 <= $_SESSION["r"] * 2) {
+    if (($xu - $_SESSION["x"]) ** 2 + ($yu - $_SESSION["y"]) ** 2 <= $_SESSION["r"] ** 2) {
         print "  <p>¡Enhorabuena! Ha acertado.</p>\n";
         print "\n";
     } else {
@@ -104,7 +104,7 @@ if ($xuOk && $yuOk) {
   <footer>
     <p class="ultmod">
       Última modificación de esta página:
-      <time datetime="2025-02-08">8 de febrero de 2025</time>
+      <time datetime="2026-12-12">12 de diciembre de 2026</time>
     </p>
 
      <p class="licencia">
