@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Juego de dados de colores. Exámenes. PHP. Bartolomé Sintes Marco. www.mclibre.org</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../varios/php.css" title="mclibre">
+  <link rel="icon" href="../../varios/favicon.svg">
+  <link rel="stylesheet" href="../../varios/prism.css">
+  <script src="../../varios/prism.js"></script>
+</head>
+
+<body>
+  <h1>Exámenes - Juego de dados de colores</h1>
+
+  <nav>
+    <p>
+      <a href="../../index.html"><img src="../../varios/iconos/icono-php.svg" alt="Índice de PHP" title="Índice de PHP" width="48" height="48"></a>
+      <a href="#"><img src="../../varios/iconos/icono-arrow-circle-up.svg" alt="Principio de la página" title="Principio de la página" width="36" height="36"></a>
+      <a href="../examenes.html"><img src="../../varios/iconos/icono-school.svg" alt="Exámenes" title="Exámenes" width="36" height="36"></a>
+    </p>
+
+    <div class="toc">
+      <h2>Exámenes - Juego de dados de colores</h2>
+
+      <ul>
+        <li><a href="#comentarios">Comentarios</a></li>
+        <li><a href="#ejemplo-html">Ejemplo de código HTML</a></li>
+        <li><a href="#ejemplo-programa">Ejemplo de programa</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <p>En este ejercicio se debe crear un programa que simule un juego de dados para dos jugadores.</p>
+
+  <section id="comentarios">
+    <h2>Juego de dados de colores - Comentarios</h2>
+
+    <ul>
+      <li>El programa tendrá dos páginas:
+        <ul>
+          <li>La primera página muestra un formulario con tres controles:
+            <ul>
+              <li>El color de los dados del primer jugador.</li>
+              <li>El color de los dados del segundo jugador.</li>
+              <li>El número de dados que se van a lanzar (entre 5 y 12).</li>
+            </ul>
+          </li>
+          <li>La segunda página mostrará:
+            <ul>
+              <li>Si se han recibido valores incorrectos, los mensajes de error correspondientes.</li>
+              <li>Si los valores son correctos, el número de daos elegidos en el formulario.</li>
+              <li>Cada dado tendrá un color de fondo al azar entre los elegidos por los jugadores.</li>
+              <li>Qué jugador ha ganado la partida, teniendo en cuenta que cada jugador puntúa los dados de su color.</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>Si se intenta acceder directamente a la segunda página sin pasar por la primera o si se envía a la segunda página información distinta a la esperada, se mostrarán mensajes de error con la información faltante o incorrecta.</li>
+      <li>No se deben cambiar los nombres de los controles incluidos en las plantillas.</li>
+      <li>Al actualizar la segunda página, se mostrará una partida distinta, pero con mismo número de dados y los mismos dos colores.</li>
+      <li>Capturas de pantalla de ejemplo:
+        <p class="captura"><img src="img/cf-juego-dados-colores-1.png" alt="Juego de dados de colores" width="1184" height="225"></p>
+        <p class="captura"><img src="img/cf-juego-dados-colores-2.png" alt="Juego de dados de colores" width="1184" height="155"></p>
+        <p class="captura"><img src="img/cf-juego-dados-colores-3.png" alt="Juego de dados de colores" width="1184" height="220"></p>
+        <p class="captura"><img src="img/cf-juego-dados-colores-4.png" alt="Juego de dados de colores" width="1184" height="220"></p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="ejemplo-html">
+    <h2>Juego de dados de colores - Ejemplo de código HTML</h2>
+
+    <div class="codigo">
+      <pre>
+<code class="language-html">  &lt;p&gt;
+    &lt;img src="img/dados-transparentes/<span class="codigo-resaltado">6</span>.svg" alt="<span class="codigo-resaltado">6</span>" width="80" height="80" style="background-color: hwb(<span class="codigo-resaltado">0</span> 40% 0%)"&gt;
+    &lt;img src="img/dados-transparentes/<span class="codigo-resaltado">2</span>.svg" alt="<span class="codigo-resaltado">2</span>" width="80" height="80" style="background-color: hwb(<span class="codigo-resaltado">0</span> 40% 0%)"&gt;
+    &lt;img src="img/dados-transparentes/<span class="codigo-resaltado">5</span>.svg" alt="<span class="codigo-resaltado">5</span>" width="80" height="80" style="background-color: hwb(<span class="codigo-resaltado">0</span> 40% 0%)"&gt;
+    &lt;img src="img/dados-transparentes/<span class="codigo-resaltado">1</span>.svg" alt="<span class="codigo-resaltado">1</span>" width="80" height="80" style="background-color: hwb(<span class="codigo-resaltado">0</span> 40% 0%)"&gt;
+    &lt;img src="img/dados-transparentes/<span class="codigo-resaltado">1</span>.svg" alt="<span class="codigo-resaltado">1</span>" width="80" height="80" style="background-color: hwb(<span class="codigo-resaltado">60</span> 40% 0%)"&gt;
+  &lt;/p&gt;
+
+  &lt;p&gt;<span class="codigo-resaltado">Ha ganado el jugador rojo por 14 a 1.</span>&lt;/p&gt;</code>
+</pre>
+    </div>
+  </section>
+
+  <section id="ejemplo-programa">
+    <h2>Juego de dados de colores - Ejemplo de programa</h2>
+
+    <p><strong>Nota</strong>: El día del examen los alumnos no tienen acceso a este ejemplo, solamente tienen acceso a las capturas del apartado anterior.</p>
+
+    <p>Un ejemplo de programa puede probarse en la ventana siguiente:</p>
+
+    <div class="filaflex">
+      <iframe src="https://www.mclibre.org/consultar/examenes/php-examenes/25-26/cf-juego-dados-colores-1-1.php" style="height: 22em;"></iframe>
+      <div class="icono-enlace">
+        <a href="https://www.mclibre.org/consultar/examenes/php-examenes/25-26/cf-juego-dados-colores-1-2.php"><img src="../../varios/iconos/icono-enlace.svg" alt="Enlace a ejemplo" title="Enlace a ejemplo" width="31" height="36"></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="ultmod">Última modificación de esta página: 2 de febrero de 2026</p>
+
+    <p class="licencia">
+      <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"><img src="../../varios/iconos/icono-cc-by-sa.svg" alt="Licencia Creative Commons" title="Licencia Creative Commons BY-SA" width="120" height="42"></a><br>
+      Esta página forma parte del curso <strong><a href="https://www.mclibre.org/consultar/php/">Programación web en PHP</a></strong> por <a href="https://www.mclibre.org/" rel="author">Bartolomé Sintes Marco</a><br>
+      que se distribuye bajo una <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">Licencia Creative Commons Reconocimiento-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)</a>.
+    </p>
+  </footer>
+</body>
+</html>

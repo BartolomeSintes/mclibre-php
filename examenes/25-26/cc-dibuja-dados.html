@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Dibuja dados. Exámenes. PHP. Bartolomé Sintes Marco. www.mclibre.org</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../varios/php.css" title="mclibre">
+  <link rel="icon" href="../../varios/favicon.svg">
+  <link rel="stylesheet" href="../../varios/prism.css">
+  <script src="../../varios/prism.js"></script>
+</head>
+
+<body>
+  <h1>Exámenes - Dibuja dados</h1>
+
+  <nav>
+    <p>
+      <a href="../../index.html"><img src="../../varios/iconos/icono-php.svg" alt="Índice de PHP" title="Índice de PHP" width="48" height="48"></a>
+      <a href="#"><img src="../../varios/iconos/icono-arrow-circle-up.svg" alt="Principio de la página" title="Principio de la página" width="36" height="36"></a>
+      <a href="../examenes.html"><img src="../../varios/iconos/icono-school.svg" alt="Exámenes" title="Exámenes" width="36" height="36"></a>
+    </p>
+
+    <div class="toc">
+      <h2>Exámenes - Dibuja dados</h2>
+
+      <ul>
+        <li><a href="#comentarios">Comentarios</a></li>
+        <li><a href="#ejemplo-html">Ejemplo de código HTML</a></li>
+        <li><a href="#ejemplo-programa">Ejemplo de programa</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <p>En este ejercicio se debe crear un programa que muestre varias imágenes SVG de un dado creado por otra página a partir de un color y expresión de sentimiento proporcionado por la primera página.</p>
+
+  <section id="comentarios">
+    <h2>Dibuja dados - Comentarios</h2>
+
+    <ul>
+      <li>El programa tendrá dos páginas:
+        <ul>
+          <li>La primera página muestra las características del dado:
+            <ul>
+              <li>El número de dados que se van a enseñar entre 1 y 10, al azar.</li>
+              <li>El número de caras del dado, entre 4 y 99.</li>
+            </ul>
+          </li>
+          <li>La primera página incluye etiquetas <span class="html-eti">img</span> que enlazan a la segunda página.</li>
+          <li>La segunda página generará la imagen SVG a partir del número a mostrar en el dado, pero siempre que el valor se encuentre entre 1 y 99.</li>
+          <li>Si la segunda página recibe un valor incorrecto, mostrará un dado vacío.</li>
+        </ul>
+      </li>
+      <li>Capturas de pantalla de ejemplo:
+        <p class="captura"><img src="img/cc-dibuja-dados-1.png" alt="Dibuja dados" width="1184" height="245"></p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="ejemplo-html">
+    <h2>Dibuja dados - Ejemplo de código HTML</h2>
+
+    <p>Primera página:</p>
+
+    <div class="codigo">
+      <pre>
+<code class="language-html">  &lt;h2&gt;<span class="codigo-resaltado">2</span> dados de <span class="codigo-resaltado">43</span> caras&lt;/h2&gt;
+
+  &lt;p&gt;
+<span class="codigo-resaltado">    &lt;img src="cc-dibuja-dado-svg.php?n=<span class="codigo-resaltado">36</span>" alt="Imagen incorrecta"&gt;
+    &lt;img src="cc-dibuja-dado-svg.php?n=<span class="codigo-resaltado">33</span>" alt="Imagen incorrecta"&gt;</span>
+  &lt;/p&gt;</code>
+</pre>
+    </div>
+
+    <p>Segunda página (dado con número):</p>
+
+    <div class="codigo">
+      <pre>
+<code class="language-svg">&lt;?xml version="1.0" encoding="UTF-8" standalone="no"?&gt;
+&lt;svg version="1.1" xmlns="http://www.w3.org/2000/svg"
+  width="140" height="140" viewBox="-10 -10 140 140"&gt;
+  &lt;rect x="0" y="0" width="120" height="120" rx="10" ry="10"
+    fill="#E0E0E0"  stroke="black" stroke-width="5" /&gt;
+  &lt;text x="60" y="90" text-anchor="middle" font-size="90" font-family="sans-serif"&gt;<span class="codigo-resaltado">36</span>&lt;/text&gt;
+&lt;/svg&gt;</code>
+</pre>
+    </div>
+
+    <p>Segunda página (dado sin número):</p>
+
+    <div class="codigo">
+      <pre>
+<code class="language-svg">&lt;?xml version="1.0" encoding="UTF-8" standalone="no"?&gt;
+&lt;svg version="1.1" xmlns="http://www.w3.org/2000/svg"
+  width="140" height="140" viewBox="-10 -10 140 140"&gt;
+  &lt;rect x="0" y="0" width="120" height="120" rx="10" ry="10"
+    fill="#E0E0E0"  stroke="black" stroke-width="5" /&gt;
+&lt;/svg&gt;</code>
+</pre>
+    </div>
+  </section>
+
+  <section id="ejemplo-programa">
+    <h2>Dibuja dados - Ejemplo de programa</h2>
+
+    <p><strong>Nota</strong>: El día del examen los alumnos no tienen acceso a este ejemplo, solamente tienen acceso a las capturas del apartado anterior.</p>
+
+    <p>Un ejemplo de programa puede probarse en la ventana siguiente:</p>
+
+    <div class="filaflex">
+      <iframe src="https://www.mclibre.org/consultar/examenes/php-examenes/25-26/cc-dibuja-dados.php" style="height: 33em;"></iframe>
+      <div class="icono-enlace">
+        <a href="https://www.mclibre.org/consultar/examenes/php-examenes/25-26/cc-dibuja-dados.php"><img src="../../varios/iconos/icono-enlace.svg" alt="Enlace a ejemplo" title="Enlace a ejemplo" width="31" height="36"></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="ultmod">Última modificación de esta página: 4 de marzo de 2026</p>
+
+    <p class="licencia">
+      <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"><img src="../../varios/iconos/icono-cc-by-sa.svg" alt="Licencia Creative Commons" title="Licencia Creative Commons BY-SA" width="120" height="42"></a><br>
+      Esta página forma parte del curso <strong><a href="https://www.mclibre.org/consultar/php/">Programación web en PHP</a></strong> por <a href="https://www.mclibre.org/" rel="author">Bartolomé Sintes Marco</a><br>
+      que se distribuye bajo una <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">Licencia Creative Commons Reconocimiento-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)</a>.
+    </p>
+  </footer>
+</body>
+</html>

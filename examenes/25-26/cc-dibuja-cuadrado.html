@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Dibuja cuadrado. Exámenes. PHP. Bartolomé Sintes Marco. www.mclibre.org</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../varios/php.css" title="mclibre">
+  <link rel="icon" href="../../varios/favicon.svg">
+  <link rel="stylesheet" href="../../varios/prism.css">
+  <script src="../../varios/prism.js"></script>
+</head>
+
+<body>
+  <h1>Exámenes - Dibuja cuadrado</h1>
+
+  <nav>
+    <p>
+      <a href="../../index.html"><img src="../../varios/iconos/icono-php.svg" alt="Índice de PHP" title="Índice de PHP" width="48" height="48"></a>
+      <a href="#"><img src="../../varios/iconos/icono-arrow-circle-up.svg" alt="Principio de la página" title="Principio de la página" width="36" height="36"></a>
+      <a href="../examenes.html"><img src="../../varios/iconos/icono-school.svg" alt="Exámenes" title="Exámenes" width="36" height="36"></a>
+    </p>
+
+    <div class="toc">
+      <h2>Exámenes - Dibuja cuadrado</h2>
+
+      <ul>
+        <li><a href="#comentarios">Comentarios</a></li>
+        <li><a href="#ejemplo-html">Ejemplo de código HTML</a></li>
+        <li><a href="#ejemplo-programa">Ejemplo de programa</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <p>En este ejercicio se debe crear un programa que muestre la imagen SVG de un cuadrado de colores creada por otra página a partir de un color y tamaño proporcionado por la primera página.</p>
+
+  <section id="comentarios">
+    <h2>Dibuja cuadrado - Comentarios</h2>
+
+    <ul>
+      <li>El programa tendrá dos páginas:
+        <ul>
+          <li>La primera página muestra las características del cuadrado:
+            <ul>
+              <li>El color del cuadrado, que puede ser red, yellow, green o blue.</li>
+              <li>El tamaño del cuadrado que puede ser de 50 a 200 px.</li>
+            </ul>
+          </li>
+          <li>La primera página incluye una etiqueta <span class="html-eti">img</span> que enlaza a la segunda página.</li>
+          <li>La segunda página generará la imagen SVG únicamente cuándo los valores se encuentren dentro de los rangos comentados en la primera página.</li>
+          <li>Si la segunda página recibe valores fuera de esos rangos, se generará un archivo vacío.</li>
+        </ul>
+      </li>
+      <li>Capturas de pantalla de ejemplo:
+        <p class="captura"><img src="img/cc-dibuja-cuadrado-1.png" alt="Dibuja cuadrado" width="1184" height="225"></p>
+        <p class="captura"><img src="img/cc-dibuja-cuadrado-2.png" alt="Dibuja cuadrado" width="1184" height="170"></p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="ejemplo-html">
+    <h2>Dibuja cuadrado - Ejemplo de código HTML</h2>
+
+    <p>Primera página:</p>
+
+    <div class="codigo">
+      <pre>
+<code class="language-html">  &lt;p&gt;Cuadrado de color <span class="codigo-resaltado">red</span> y de <span class="codigo-resaltado">68px</span> de lado:&lt;/p&gt;
+
+  &lt;p&gt;&lt;img src="cc-dibuja-cuadrado-svg.php?color=<span class="codigo-resaltado">red</span>&amp;size=<span class="codigo-resaltado">68</span>" alt="Imagen incorrecta"&gt;&lt;/p&gt;</code>
+</pre>
+    </div>
+
+    <p>Segunda página:</p>
+
+    <div class="codigo">
+      <pre>
+<code class="language-svg">&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="<span class="codigo-resaltado">68</span>" height="<span class="codigo-resaltado">68</span>"&gt;
+  &lt;rect x="0" y="0" width="<span class="codigo-resaltado">68</span>" height="<span class="codigo-resaltado">68</span>" fill="<span class="codigo-resaltado">red</span>" /&gt;
+&lt;/svg&gt;</code>
+</pre>
+    </div>
+  </section>
+
+  <section id="ejemplo-programa">
+    <h2>Dibuja cuadrado - Ejemplo de programa</h2>
+
+    <p><strong>Nota</strong>: El día del examen los alumnos no tienen acceso a este ejemplo, solamente tienen acceso a las capturas del apartado anterior.</p>
+
+    <p>Un ejemplo de programa puede probarse en la ventana siguiente:</p>
+
+    <div class="filaflex">
+      <iframe src="https://www.mclibre.org/consultar/examenes/php-examenes/25-26/cc-dibuja-cuadrado.php" style="height: 28em;"></iframe>
+      <div class="icono-enlace">
+        <a href="https://www.mclibre.org/consultar/examenes/php-examenes/25-26/cc-dibuja-cuadrado.php"><img src="../../varios/iconos/icono-enlace.svg" alt="Enlace a ejemplo" title="Enlace a ejemplo" width="31" height="36"></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="ultmod">Última modificación de esta página: 2 de febrero de 2026</p>
+
+    <p class="licencia">
+      <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"><img src="../../varios/iconos/icono-cc-by-sa.svg" alt="Licencia Creative Commons" title="Licencia Creative Commons BY-SA" width="120" height="42"></a><br>
+      Esta página forma parte del curso <strong><a href="https://www.mclibre.org/consultar/php/">Programación web en PHP</a></strong> por <a href="https://www.mclibre.org/" rel="author">Bartolomé Sintes Marco</a><br>
+      que se distribuye bajo una <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">Licencia Creative Commons Reconocimiento-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)</a>.
+    </p>
+  </footer>
+</body>
+</html>
