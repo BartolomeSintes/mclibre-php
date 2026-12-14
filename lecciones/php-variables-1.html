@@ -141,7 +141,7 @@ print $edad;
 
     <hr class="corta">
 
-    <p>No se puede utilizar el valor de una variable antes de haber guardado un valor en ella. En el ejemplo siguiente el mensaje de error es de tipo Warning (aviso) porque es un error que no impide a PHP ejecutar el programa. Cuando un programa utiliza una variable que no tiene un valor definido, PHP le asigna un valor vacío (0 si es un número, cadena vacía si es una cadena, etc.), genera el mensaje de error y continua la ejecución del programa.</p>
+    <p>No se puede utilizar el valor de una variable antes de haber guardado un valor en ella. En el ejemplo siguiente el mensaje de error es de tipo Warning (aviso) porque es un error que no impide a PHP ejecutar el programa.</p>
 
     <div class="filaflex">
       <div class="icono-ok">
@@ -156,6 +156,24 @@ $edad = 15;
 </pre>
       </div>
       <div class="resultado"><br><b>Warning</b>: Undefined variable $edad in <b>prueba.php</b> on line <b>2</b><br>
+      </div>
+    </div>
+
+    <p>Cuando un programa utiliza una variable que no tiene un valor definido, PHP le asigna un valor vacío (0 si es un número, cadena vacía si es una cadena, etc.), genera el mensaje de error y continua la ejecución del programa. En el ejemplo siguiente al evaluar la expresión $edad + 15, PHP genera un mensaje de error ya que la variable $edad no está definida pero la instrucción se ejecuta. Como PHP le da a $edad el valor 0, puede realizar la operación y guardar el valor 15 en $edad. Por su parte, la segunda segunda instrucción no genera ningún mensaje de error (ya que la variable $edad está definida) y se escribe en pantalla el valor 15.</p>
+
+    <div class="filaflex">
+      <div class="icono-ok">
+        <img src="../varios/iconos/icono-okno.svg" alt="Incorrecto" title="Incorrecto" width="40" height="40">
+      </div>
+      <div class="codigo">
+        <pre>
+<code class="language-php">&lt;?php
+$edad = $edad + 15;
+print $edad;
+?&gt;</code>
+</pre>
+      </div>
+      <div class="resultado"><br><b>Warning</b>: Undefined variable $edad in <b>prueba.php</b> on line <b>2</b><br>15
       </div>
     </div>
 
@@ -405,7 +423,7 @@ print "&lt;p&gt;$semanas semanas son 7 * $semanas días.&lt;/p&gt;\n";
       </div>
     </div>
 
-    <p>El operador . (punto) debe escribirse entre espacios en blancos, no solamente porque sea el formato recomendado, sino para evitar posibles errores. El programa de ejemplo siguiente es incorrecto:</p>
+    <p>El operador . (punto) debe escribirse entre espacios en blanco, no solamente porque sea el formato recomendado, sino para evitar posibles errores. El programa de ejemplo siguiente es incorrecto:</p>
 
     <div class="filaflex">
       <div class="icono-ok">
@@ -1091,7 +1109,7 @@ print "&lt;p&gt;La variable \$estudiante tiene el valor " . print_r($estudiante,
   </section>
 
   <footer>
-    <p class="ultmod">Última modificación de esta página: 27 de noviembre de 2025</p>
+    <p class="ultmod">Última modificación de esta página: 13 de octubre de 2026</p>
 
     <p class="licencia">
       <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"><img src="../varios/iconos/icono-cc-by-sa.svg" alt="Licencia Creative Commons" title="Licencia Creative Commons BY-SA" width="120" height="42"></a><br>
