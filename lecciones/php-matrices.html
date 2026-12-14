@@ -76,9 +76,49 @@ $nombres = ["Ana", "Bernardo", "Carmen", ];
 
     <hr class="corta">
 
+    <p>En una instrucción <span class="php-res">print</span> siempre deben aparecer referencias a valores concretos de la matriz. No se debe concatenar ni hacer referencia a la matriz en su conjunto, ya que PHP no convierte automáticamente matrices a cadenas y se generará un aviso, como muestran los ejemplos siguientes. Los avisos no interrumpen la ejecución del programa, pero se deben corregir porque el programa seguramente no tendrá el comportamiento esperado. Al margen del aviso, hay que tener en cuenta la instrucción <span class="php-res">print</span> escribe "Array" en el lugar de la matriz.</p>
+
+    <div class="filaflex">
+      <div class="icono-ok">
+        <img src="../varios/iconos/icono-oksemi.svg" alt="Desaconsejado" title="Desaconsejado" width="40" height="40">
+      </div>
+      <div class="codigo">
+        <pre>
+<code class="language-php">&lt;?php
+$nombres = ["Ana", "Bernardo", "Carmen"];
+
+print "&lt;p&gt;$nombres&lt;/p&gt;\n";
+?&gt;</code>
+</pre>
+      </div>
+      <div class="resultado-html">
+        <b>Warning</b>: Array to string conversion in <b>ejemplo.php</b> on line <b>4</b><br>
+        <p>Array</p>
+      </div>
+    </div>
+
+    <div class="filaflex">
+      <div class="icono-ok">
+        <img src="../varios/iconos/icono-oksemi.svg" alt="Desaconsejado" title="Desaconsejado" width="40" height="40">
+      </div>
+      <div class="codigo">
+        <pre>
+<code class="language-php">&lt;?php
+$nombres = ["Ana", "Bernardo", "Carmen"];
+
+print "&lt;p&gt;" . $nombres . "&lt;/p&gt;\n";
+?&gt;</code>
+</pre>
+      </div>
+      <div class="resultado-html">
+        <b>Warning</b>: Array to string conversion in <b>ejemplo.php</b> on line <b>4</b><br>
+        <p>Array</p>
+      </div>
+    </div>
+
     <p>Para hacer referencia a los valores individuales de la matriz, se deben utilizar índices, que se escriben entre corchetes ([ ]). Si al crear la matriz no se han indicado los valores de índices, PHP asigna al primer término el índice [0], el índice [1] al segundo, etc.:</p>
 
-    <p>PHP sustituye las referencias a valores de matrices de una dimensión dentro de las cadenas, por lo que no es necesario escribir las referencias a matrices fuera de las cadenas.</p>
+    <p>PHP sustituye las referencias a valores de matrices de una dimensión dentro de las cadenas, por lo que no es necesario concatenar cadenas y referencias a matrices de una dimensión..</p>
 
     <div class="filaflex">
       <div class="codigo">
@@ -94,6 +134,44 @@ print "&lt;p&gt;$nombres[0]&lt;/p&gt;\n";
       <div class="resultado-html">
         <p>Bernardo</p>
         <p>Ana</p>
+      </div>
+    </div>
+
+    <p>En una instrucción <span class="php-res">print</span>, el nombre de la matriz, los corchetes y el valor del índice deben escribirse sin espacio entre ellos. Los espacios dentro de los corchetes se consideran errores de sintaxis y el espacio entre el nombre de la matriz y los corchetes se interperetan por separado, como en el ejemplo anterior..</p>
+
+    <div class="filaflex">
+      <div class="icono-ok">
+        <img src="../varios/iconos/icono-okno.svg" alt="Incorrecto" title="Incorrecto" width="40" height="40">
+      </div>
+      <div class="codigo">
+        <pre>
+<code class="language-php">&lt;?php
+$nombres = ["Ana", "Bernardo", "Carmen"];
+
+print "&lt;p&gt;$nombres[ 0]&lt;/p&gt;\n";
+?&gt;</code>
+</pre>
+      </div>
+      <div class="resultado-html">
+        <b>Parse error</b>: syntax error, unexpected string content &quot;&quot;, expecting &quot;-&quot; or identifier or variable or number in <b>ejemplo.php</b> on line <b>4</b>
+      </div>
+    </div>
+    <div class="filaflex">
+      <div class="icono-ok">
+        <img src="../varios/iconos/icono-oksemi.svg" alt="Desaconsejado" title="Desaconsejado" width="40" height="40">
+      </div>
+      <div class="codigo">
+        <pre>
+<code class="language-php">&lt;?php
+$nombres = ["Ana", "Bernardo", "Carmen"];
+
+print "&lt;p&gt;$nombres [0]&lt;/p&gt;\n";
+?&gt;</code>
+</pre>
+      </div>
+      <div class="resultado-html">
+        <b>Warning</b>: Array to string conversion in <b>ejemplo.php</b> on line <b>4</b><br>
+        <p>Array [0]</p>
       </div>
     </div>
 
@@ -165,7 +243,7 @@ print "&lt;p&gt;Nombre: $nombres<span class="codigo-resaltado">[3]</span>&lt;p&g
 
     <hr class="corta">
 
-    <p>Se puede crear una matriz vacía (para añadirle posteriormente elementos). Se suele hacer para asegurarse de que una matriz ya utilizada en el programa no contiene elementos o para evitar errores si las operaciones que se van a realizar posteriormente requieren la existencia de la matriz (por ejemplo, si se van a utilizar uniones de matrices).</p>
+    <p>Se puede crear una matriz vacía. Se suele hacer para asegurarse de que una matriz ya utilizada en el programa no contiene elementos o para evitar errores si las operaciones que se van a realizar posteriormente requieren la existencia de la matriz (por ejemplo, si se van a utilizar uniones de matrices).</p>
 
     <div class="codigo">
       <pre>
@@ -209,7 +287,7 @@ print "&lt;p&gt;$matriz[1] $matriz[2]&lt;p&gt;\n";
 </pre>
       </div>
       <div class="resultado-html">
-        <p>10 20</p>
+        <p>diez veinte</p>
       </div>
     </div>
 
@@ -287,15 +365,15 @@ $matriz1 = [1 =&gt; 10, 2 =&gt; 20];
 $matriz2 = [2 =&gt; 20, 1 =&gt; 10];
 
 if ($matriz1 == $matriz2) {
-    print "&lt;p&gt;Las dos matrices contienen los mismos valores.&lt;/p&gt;\n";
+    print "&lt;p&gt;Las dos matrices contienen los mismos valores con los mismos índices.&lt;/p&gt;\n";
 } else {
-  print "&lt;p&gt;Las dos matrices no contienen los mismos valores.&lt;/p&gt;\n";
+  print "&lt;p&gt;Las dos matrices no contienen los mismos valores con los mismos índices.&lt;/p&gt;\n";
 }
 ?&gt;</code>
 </pre>
       </div>
       <div class="resultado-html">
-        <p>Las dos matrices contienen los mismos valores.</p>
+        <p>Las dos matrices contienen los mismos valores con los mismos índices.</p>
       </div>
     </div>
 
@@ -311,15 +389,15 @@ $matriz1 = [1 =&gt; 10, 2 =&gt; 20];
 $matriz2 = [2 =&gt; 20, 1 =&gt; 10];
 
 if ($matriz1 === $matriz2) {
-    print "&lt;p&gt;Las dos matrices contienen los mismos valores en el mismo orden.&lt;/p&gt;\n";
+    print "&lt;p&gt;Las dos matrices contienen los mismos valores con los mismos índices, creados en el mismo orden.&lt;/p&gt;\n";
 } else {
-  print "&lt;p&gt;Las dos matrices no contienen los mismos valores en el mismo orden.&lt;/p&gt;\n";
+  print "&lt;p&gt;Las dos matrices no contienen los mismos valores con los mismos índices, creados en el mismo orden.&lt;/p&gt;\n";
 }
 ?&gt;</code>
 </pre>
       </div>
       <div class="resultado-html">
-        <p>Las dos matrices no contienen los mismos valores en el mismo orden.</p>
+        <p>Las dos matrices no contienen los mismos valores con los mismos índices, creados en el mismo orden.</p>
       </div>
     </div>
   </section>
@@ -336,10 +414,11 @@ if ($matriz1 === $matriz2) {
         <pre>
 <code class="language-php">&lt;?php
 // Matriz definida elemento a elemento
-$cuadrados[3] = 9;
-$cuadrados[5] = 25;
+$cuadrados[3]  = 9;
+$cuadrados[5]  = 25;
 $cuadrados[10] = 100;
-// Matriz definida con la notación =&gt;
+
+// Matriz definida con la notación doble flecha
 $cuadrados = [3 =&gt; 9, 5 =&gt; 25, 10 =&gt; 100];
 
 print "&lt;p&gt;El cuadrado de 3 es $cuadrados[3]&lt;/p&gt;\n";
@@ -358,11 +437,12 @@ print "&lt;p&gt;El cuadrado de 3 es $cuadrados[3]&lt;/p&gt;\n";
         <pre>
 <code class="language-php">&lt;?php
 // Matriz definida elemento a elemento
-$matriz[10] = "diez";
-$matriz[-1] = "menos uno";
-$matriz["uno"] = 1;
+$matriz[10]              = "diez";
+$matriz[-1]              = "menos uno";
+$matriz["uno"]           = 1;
 $matriz["ciento veinte"] = 120;
-// Matriz definida con la notación =&gt;
+
+// Matriz definida con la notación doble flecha
 $matriz = [10 =&gt; "diez", -1 =&gt; "menos uno", "uno" =&gt; 1, "ciento veinte" =&gt; 120];
 ?&gt;</code>
 </pre>
@@ -497,16 +577,13 @@ print "&lt;p&gt;Camilo tiene <span class="codigo-resaltado">{$edades["Camilo"]}<
         <pre>
 <code class="language-php">&lt;?php
 $nombres[-3] = "Alba";
-$nombres[]   = "Bruno";
 
 print "&lt;p&gt;$nombres[-3]&lt;p&gt;\n";
-print "&lt;p&gt;$nombres[-2]&lt;p&gt;\n";
 ?&gt;</code>
 </pre>
       </div>
       <div class="resultado-html">
         <p>Alba</p>
-        <p>Bruno</p>
       </div>
     </div>
 
@@ -601,8 +678,8 @@ print "&lt;p&gt;"<span class="codigo-resaltado"> . $datos[0]["nombre"] . </span>
 </pre>
       </div>
       <div class="resultado-html">
-        <p>pepe tiene 25 años</p>
         <p>juan pesa 75 kilos</p>
+        <p>pepe tiene 25 años</p>
       </div>
     </div>
 
@@ -760,13 +837,14 @@ $matriz1 = [1 =&gt; 10, 2 =&gt; 20];
 $matriz2 = [2 =&gt; 20, 1 =&gt; 10];
 
 print_r($matriz1);
-
+print "&lt;br&gt;\n";
 print_r($matriz2);
 ?&gt;</code>
 </pre>
       </div>
       <div class="resultado-html">
-        <p>Array ( [1] =&gt; 10 [2] =&gt; 20 ) Array ( [2] =&gt; 20 [1] =&gt; 10 )</p>
+        <p>Array ( [1] =&gt; 10 [2] =&gt; 20 )</p>
+        <p>Array ( [2] =&gt; 20 [1] =&gt; 10 )</p>
       </div>
     </div>
 
@@ -815,17 +893,17 @@ print "&lt;/pre&gt;";
       <div class="resultado-html">
         <pre>Array
 (
-[1] =&gt; Array
-    (
-        [nombre] =&gt; Santiago
-        [apellidos] =&gt; Ramón y Cajal
-    )
+    [1] =&gt; Array
+        (
+            [nombre] =&gt; Santiago
+            [apellidos] =&gt; Ramón y Cajal
+        )
 
-[2] =&gt; Array
-    (
-        [nombre] =&gt; Leonardo
-        [apellidos] =&gt; Torres Quevedo
-    )
+    [2] =&gt; Array
+        (
+            [nombre] =&gt; Leonardo
+            [apellidos] =&gt; Torres Quevedo
+        )
 )
 </pre>
       </div>
@@ -1041,16 +1119,16 @@ print "&lt;pre&gt;\n" . print_r($dados, true) . "&lt;/pre&gt;\n";
       <div class="resultado-html">
         <pre>Array
 (
-    [0] =&gt; 1
-    [1] =&gt; 4
-    [2] =&gt; 4
+    [0] =&gt; 5
+    [1] =&gt; 2
+    [2] =&gt; 1
 )
 </pre>
         <pre>Array
 (
-    [0] =&gt; 1
+    [0] =&gt; 3
     [1] =&gt; 4
-    [2] =&gt; 4
+    [2] =&gt; 6
 )
 </pre>
       </div>
@@ -1079,16 +1157,16 @@ print "&lt;pre&gt;\n" . print_r($dados, true) . "&lt;/pre&gt;\n";
       <div class="resultado-html">
         <pre>Array
 (
-    [0] =&gt; 1
-    [1] =&gt; 4
-    [2] =&gt; 4
+    [0] =&gt; 4
+    [1] =&gt; 1
+    [2] =&gt; 2
 )
 </pre>
         <pre>Array
 (
-    [0] =&gt; 1
-    [1] =&gt; 4
-    [2] =&gt; 4
+    [0] =&gt; 4
+    [1] =&gt; 2
+    [2] =&gt; 5
 )
 </pre>
       </div>
@@ -1399,11 +1477,11 @@ print "&lt;pre&gt;\n" . print_r($nombres_1, true) . "&lt;/pre&gt;\n";
           </div>
           <div class="resultado-html">
             <pre>Array
-  (
-      [0] =&gt; Alba
-      [1] =&gt; Bernardo
-      [2] =&gt; Carlos
-  )
+(
+    [0] =&gt; Alba
+    [1] =&gt; Bernardo
+    [2] =&gt; Carlos
+)
 </pre>
           </div>
         </div>
@@ -1423,11 +1501,11 @@ print "&lt;pre&gt;"; print_r($nombres_2); print "&lt;/pre&gt;\n";
           </div>
           <div class="resultado-html">
             <pre>Array
-  (
-      [0] =&gt; Antonio
-      [1] =&gt; Bárbara
-      [2] =&gt; Carlos
-  )
+(
+    [0] =&gt; Antonio
+    [1] =&gt; Bárbara
+    [2] =&gt; Carlos
+)
 </pre>
           </div>
         </div>
@@ -1442,7 +1520,7 @@ print "&lt;pre&gt;"; print_r($nombres_2); print "&lt;/pre&gt;\n";
   </section>
 
   <footer>
-    <p class="ultmod">Última modificación de esta página: 19 de noviembre de 2026</p>
+    <p class="ultmod">Última modificación de esta página: 1 de diciembre de 2026</p>
 
     <p class="licencia">
       <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"><img src="../varios/iconos/icono-cc-by-sa.svg" alt="Licencia Creative Commons" title="Licencia Creative Commons BY-SA" width="120" height="42"></a><br>
